@@ -93,14 +93,14 @@ plugin.apply({
   effect(fn, label) { effects.push({ fn, label }); return () => {}; },
   inject(names, callback) { callback(names[0] === 'locale' ? localeContext : slotsContext); },
 });
-assert.equal(plugin.name, 'no-ai-style');
+assert.equal(plugin.name, 'runse');
 assert.equal(slotRegistrations.length, 1);
-assert.equal(slotRegistrations[0].id, 'no-ai-style-mode-picker');
+assert.equal(slotRegistrations[0].id, 'runse-mode-picker');
 for (const effect of effects.filter(({ label }) => label.includes('copy'))) effect.fn();
 assert.deepEqual(registeredLocales.map(([namespace, locale]) => [namespace, typeof locale === 'string' ? locale : 'built-in']), [
-  ['no-ai-style', 'built-in'],
-  ['no-ai-style', 'ja'],
-  ['no-ai-style', 'ja-JP'],
+  ['runse', 'built-in'],
+  ['runse', 'ja'],
+  ['runse', 'ja-JP'],
 ]);
 assert.equal(registeredLocales[0][1].zh['mode.audit'], '检查');
 assert.equal(registeredLocales[1][2]['mode.revise'], '推敲');
@@ -193,16 +193,16 @@ assert.equal(cancelledWrite, false);
 // The button carries a visible product label beside the glyph, not just an icon.
 hookState.length = 0;
 const labelled = render({
-  t: (key) => (key === 'button.label' ? 'no ai style' : key),
+  t: (key) => (key === 'button.label' ? '润色' : key),
   useInput: (select) => select({ draft: '', phase: 'plain', occurrences: [] }),
   inputActions: { setDraft() {} },
 });
 const labelledTrigger = findButton(labelled, (item) => item['aria-haspopup'] === 'dialog');
 const labelNode = flatten(labelledTrigger).find(
-  (node) => node.props && node.props.className === 'dsh-nas-trigger-label',
+  (node) => node.props && node.props.className === 'dsh-runse-trigger-label',
 );
 assert.ok(labelNode, 'the trigger renders a visible text label beside the icon');
-assert.equal(labelNode.props.children[0], 'no ai style');
+assert.equal(labelNode.props.children[0], '润色');
 
 // --- every locale, every mode, verbatim --------------------------------------
 // The inserted text is the locale's own prompt, in the locale the composer shows,

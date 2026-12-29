@@ -3,7 +3,7 @@
   <img src="docs/images/panel-zh.png" width="330" alt="モード選択パネル（中国語 UI）：检查、润色、起草">
 </p>
 
-<h3 align="center">No AI Style</h3>
+<h3 align="center">润色</h3>
 
 <p align="center">
   <b>自然な表現、忠実な意味。</b><br>
@@ -11,8 +11,6 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/01NGVI-QINGYI/no-ai-style/releases"><img alt="最新リリース" src="https://img.shields.io/github/v/release/01NGVI-QINGYI/no-ai-style?style=flat-square&label=release&color=4c84f4"></a>
-  <a href="https://awesome-dsh-plugin.com/p/01NGVI-QINGYI/no-ai-style/"><img alt="DeepSeek Harness プラグインマーケット" src="https://img.shields.io/badge/DSH-plugin%20market-8b5cf6?style=flat-square"></a>
   <a href="LICENSE"><img alt="MIT ライセンス" src="https://img.shields.io/badge/license-MIT-2ea44f?style=flat-square"></a>
   <img alt="日本語、英語、中国語" src="https://img.shields.io/badge/%E6%97%A5%20%C2%B7%20EN%20%C2%B7%20%E4%B8%AD-555?style=flat-square">
 </p>
@@ -27,7 +25,7 @@
 
 ## 概要
 
-**No AI Style** は、文章をテンプレートのように見せる機械的な言い回し——冗長な前置き、過剰に重ねられた留保、防衛的な自己弁護——を取り除き、主張そのものは変えません。事実、数値、引用、手法、限界はそのまま保たれ、書き手自身の文体が残ります。
+**润色** は、文章をテンプレートのように見せる機械的な言い回し——冗長な前置き、過剰に重ねられた留保、防衛的な自己弁護——を取り除き、主張そのものは変えません。事実、数値、引用、手法、限界はそのまま保たれ、書き手自身の文体が残ります。
 
 - **向いている用途**：学術論文、技術文書、調査レポート、ビジネスメールの確認・軽い推敲・メモからの草稿作成。
 - **しないこと**：手元の資料にない事実を作り上げたり、すでに自然で明快な文章をむやみに書き換えたりしません。
@@ -47,9 +45,9 @@
 既定では軽微な修正にとどめ、大幅な書き換えが必要な場合は指示に応じて調整します。原文の言語に合わせて動作し、すでに自然で明快な箇所には手を加えません。
 
 ```text
-この文章を no-ai-style で確認してください。
-no-ai-style で推敲してください。
-このメモから no-ai-style で草稿を作ってください。
+この文章を润色で確認してください。
+润色で推敲してください。
+このメモから润色で草稿を作ってください。
 ```
 
 事実関係の正確性を保つため、2 種類のマーカーを使用します。
@@ -58,7 +56,7 @@ no-ai-style で推敲してください。
 
 ## 入力欄のショートカット
 
-DSH プラグインは、入力欄のツールバーに ⭐ **no ai style** ボタンを追加します。モードを選択すると、現在の UI 言語（日本語・英語・中国語）に応じた指示が入力済みの下書きの先頭に挿入され、既存の文章はそのまま保たれます。
+DSH プラグインは、入力欄のツールバーに ⭐ **润色** ボタンを追加します。モードを選択すると、現在の UI 言語（日本語・英語・中国語）に応じた指示が入力済みの下書きの先頭に挿入され、既存の文章はそのまま保たれます。
 
 挿入操作は元に戻す（Undo）ことができます。また、ファイルやコマンドの参照を含む下書きにおいて、旧バージョンの DSH が参照構造を保持できない場合は、参照がプレーンテキスト化されるのを防ぐため挿入を見送ります。
 
@@ -66,70 +64,33 @@ DSH プラグインは、入力欄のツールバーに ⭐ **no ai style** ボ�
 
 ### DeepSeek Harness
 
-**アプリから：** **Settings → Plugins** で `github:01NGVI-QINGYI/no-ai-style` を追加し、アプリを再起動します。
-
-**CLI から：** 使用中のプロファイルを `--profile` に指定します（`dsh web` は `web`、デスクトップ版は `desktop`）：
+本プラグインは GitHub リポジトリ [lm317379829/NoAi](https://github.com/lm317379829/NoAi) から直接インストールします。`<profile>` をプロファイル名（デスクトップ版では通常 `desktop`）、`<commit>` をリポジトリの現在の 40 文字の完全なコミット SHA（リポジトリのコミットページ、または `git ls-remote https://github.com/lm317379829/NoAi.git HEAD` で確認できます）に置き換えてください：
 
 ```bash
-dsh plugin --profile web add github:01NGVI-QINGYI/no-ai-style
+dsh plugin --profile <profile> add "github:lm317379829/NoAi#<commit>"
 ```
+
+完全なコミットに固定すると、プラグインマーケット（dshmarket）のインストール済み一覧で更新を確認でき、新しいバージョンが公開されるとワンクリック更新が利用できます。更新の確認はリポジトリの `package.json` の `version` を比較するため、変更を公開する際はバージョン番号も上げてください。
 
 プラグインが独自の skill provider を登録するため、プロジェクト・カスタム・ユーザーの各 skill ディレクトリを変更することなく、該当プロファイルの全セッションでスキルが有効になります。
 
+DSH に登録されるスキルの識別子は `runse` です（DSH はスキル名に小文字 ASCII を要求します）。UI のタイトル、入力欄のボタン、挿入される指示文では「润色」を使用し、指示文にはスキルを確実に呼び出すため `runse` も併記しています。
 
 ### スキルのみをインストール（DSH 入力欄プラグインなし）
 
-DSH プロジェクトのディレクトリ内で実行すると、独立したスキルが `.agents/skills` にインストールされます。
-
-```bash
-npx skills add 01NGVI-QINGYI/no-ai-style --agent universal --copy
-```
+本パッケージの `skills/runse/` ディレクトリを DSH プロジェクトの `.agents/skills/` にコピーしてください。
 
 ### その他のエージェント
 
-**対話形式でインストール：表示される案内に従って対象エージェントを選択します。**
-
-```bash
-npx skills add 01NGVI-QINGYI/no-ai-style
-```
-
-**エージェントを指定してインストール：対応するコマンドを選んで実行します。**
-
-以下のコマンドは**グローバルインストール**用です。現在のプロジェクトだけにインストールする場合は `--global` を外してください。
-
-**Codex**
-
-```bash
-npx skills add 01NGVI-QINGYI/no-ai-style --global --agent codex
-```
-
-**Claude Code**
-
-```bash
-npx skills add 01NGVI-QINGYI/no-ai-style --global --agent claude-code
-```
-
-**Cursor**
-
-```bash
-npx skills add 01NGVI-QINGYI/no-ai-style --global --agent cursor
-```
-
-**Pi**
-
-```bash
-npx skills add 01NGVI-QINGYI/no-ai-style --global --agent pi
-```
-
-**手動インストール：** `skills/no-ai-style/` を対象エージェントの skills ディレクトリへコピーします。
+`skills/runse/` を対象エージェントの skills ディレクトリへコピーしてください。プロジェクトの規約でスキルを参照する例は `skills/runse/AGENTS.example.md` にあります。
 
 ## ローカル検証スクリプト
 
-外部依存のない Python 3.9+ スクリプトを 2 つ同梱しています。リポジトリのルートで実行できます：
+外部依存のない Python 3.9+ スクリプトを 2 つ同梱しています。パッケージのルートで実行できます：
 
 ```bash
-python3 skills/no-ai-style/scripts/audit_prose.py draft.md --lang auto
-python3 skills/no-ai-style/scripts/compare_anchors.py before.md after.md --format json
+python3 skills/runse/scripts/audit_prose.py draft.md --lang auto
+python3 skills/runse/scripts/compare_anchors.py before.md after.md --format json
 ```
 
 - `audit_prose.py`：定型的な表現、未解決の根拠マーカー、構造上の問題を検出します。
@@ -139,6 +100,6 @@ python3 skills/no-ai-style/scripts/compare_anchors.py before.md after.md --forma
 
 ## ライセンス
 
-[MIT](LICENSE) · スキル v1.0 · DSH プラグイン v1.3.0 · 作者 [01NGVI-QINGYI](https://github.com/01NGVI-QINGYI)
+[MIT](LICENSE) · スキル v1.0 · DSH プラグイン v1.3.1 · 作者 [01NGVI-QINGYI](https://github.com/01NGVI-QINGYI)
 
-本プロジェクトの目的は読みやすく誠実な文章を作成することであり、AI 検出器の回避ではありません。編集規則の詳細は [SKILL.md](skills/no-ai-style/SKILL.md) を参照してください。
+本プロジェクトの目的は読みやすく誠実な文章を作成することであり、AI 検出器の回避ではありません。編集規則の詳細は [SKILL.md](skills/runse/SKILL.md) を参照してください。

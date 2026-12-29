@@ -1,4 +1,4 @@
-"""Offline behavior checks for No AI Style's optional utilities."""
+"""Offline behavior checks for the 润色 (runse) plugin's optional utilities."""
 import importlib.util
 import unittest
 from pathlib import Path

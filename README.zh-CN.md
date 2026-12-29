@@ -3,7 +3,7 @@
   <img src="docs/images/panel-en.png" width="330" alt="英文界面下的同一面板：Check、Polish、Draft">
 </p>
 
-<h3 align="center">No AI Style</h3>
+<h3 align="center">润色</h3>
 
 <p align="center">
   <b>自然表达，忠于原意。</b><br>
@@ -11,8 +11,6 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/01NGVI-QINGYI/no-ai-style/releases"><img alt="最新版本" src="https://img.shields.io/github/v/release/01NGVI-QINGYI/no-ai-style?style=flat-square&label=release&color=4c84f4"></a>
-  <a href="https://awesome-dsh-plugin.com/p/01NGVI-QINGYI/no-ai-style/"><img alt="DeepSeek Harness 插件市场" src="https://img.shields.io/badge/DSH-plugin%20market-8b5cf6?style=flat-square"></a>
   <a href="LICENSE"><img alt="MIT 许可证" src="https://img.shields.io/badge/license-MIT-2ea44f?style=flat-square"></a>
   <img alt="中文、英文、日文" src="https://img.shields.io/badge/%E4%B8%AD%20%C2%B7%20EN%20%C2%B7%20%E6%97%A5-555?style=flat-square">
 </p>
@@ -27,7 +25,7 @@
 
 ## 核心作用
 
-**No AI Style** 用于剔除让文章读起来像模板的机械表达——空洞的开场铺垫、层层堆叠的限定词与防御性的自我辩解——同时完整保留原文论断。事实、数据、引用、研究方法与局限性原封不动，行文依然保持作者原有的语气。
+**润色** 用于剔除使文章读起来像模板的机械表达，这类表达包括空洞的开场铺垫、层层堆叠的限定词与防御性的自我辩解，同时完整保留原文论断。事实、数据、引用、研究方法与局限性原封不动，行文依然保持作者原有的语气。
 
 - **适合谁 / 什么场景**：学术论文、技术文档、研究报告和专业邮件的初稿检查、轻度润色与基于材料的起草。
 - **不做什么**：不会编造材料以外的事实或数据，也不会改坏你原本自然通顺的段落。
@@ -47,9 +45,9 @@
 默认采用轻度修改；如需大幅重写可直接说明。技能会自动匹配原文语言，对原本自然通顺的段落不做多余改动。
 
 ```text
-请用 no-ai-style 检查这段文字。
-请用 no-ai-style 润色。
-请用 no-ai-style 根据这些材料起草。
+请用润色技能检查这段文字。
+请用润色技能润色这段文字。
+请用润色技能根据这些材料起草。
 ```
 
 两类标记用于严守事实边界：
@@ -58,7 +56,7 @@
 
 ## 输入框快捷按钮
 
-DSH 插件会在输入框工具栏中添加一个 ⭐ **no ai style** 按钮。选择模式后，插件会按当前界面语言（中文、英文或日文）将对应指令插入到现有草稿开头，已输入的内容保持不变。
+DSH 插件会在输入框工具栏中添加一个 ⭐ **润色** 按钮。选择模式后，插件会按当前界面语言（中文、英文或日文）将对应指令插入到现有草稿开头，已输入的内容保持不变。
 
 插入操作支持随时撤销。若当前草稿包含文件或命令引用，而所用旧版 DSH 无法在插入文本时保留这些结构化引用，插件会阻止插入，避免将引用降级为普通文本。
 
@@ -66,70 +64,33 @@ DSH 插件会在输入框工具栏中添加一个 ⭐ **no ai style** 按钮。�
 
 ### DeepSeek Harness
 
-**应用内安装：** 打开 **Settings → Plugins**，添加 `github:01NGVI-QINGYI/no-ai-style`，重启应用即可。
-
-**命令行安装：** 将 `--profile` 设为当前使用的环境（`dsh web` 使用 `web`，桌面端使用 `desktop`）：
+本插件直接从 GitHub 仓库 [lm317379829/NoAi](https://github.com/lm317379829/NoAi) 安装。将 `<profile>` 替换为你的 profile 名（桌面版通常为 `desktop`），`<commit>` 替换为仓库当前完整的 40 位 commit SHA（可在仓库提交页查看，或运行 `git ls-remote https://github.com/lm317379829/NoAi.git HEAD` 获取）：
 
 ```bash
-dsh plugin --profile web add github:01NGVI-QINGYI/no-ai-style
+dsh plugin --profile <profile> add "github:lm317379829/NoAi#<commit>"
 ```
+
+固定到完整 commit 后，可在插件市场（dshmarket）的已安装列表中检查更新；仓库发布新版本时会提供一键更新。检查更新会比较仓库 `package.json` 中的 `version`，因此发布改动时请同步递增该版本号。
 
 插件会注册独立的 skill provider，使技能直接对该 profile 下的所有会话生效，不会修改项目、自定义或用户级 skill 目录。
 
+技能在 DSH 中注册的标识符为 `runse`（DSH 要求技能名使用小写 ASCII 字母）；界面标题、输入框按钮和插入的提示词均使用「润色」，提示词会同时注明 `runse` 以便准确调用技能。
 
 ### 仅安装 Skill（不安装 DSH 输入框插件）
 
-在 DSH 项目目录中运行，将独立技能安装到 `.agents/skills`：
-
-```bash
-npx skills add 01NGVI-QINGYI/no-ai-style --agent universal --copy
-```
+将本包的 `skills/runse/` 目录复制到 DSH 项目的 `.agents/skills/` 即可。
 
 ### 其他 Agent
 
-**交互式安装：运行命令后，按提示选择目标 Agent。**
-
-```bash
-npx skills add 01NGVI-QINGYI/no-ai-style
-```
-
-**指定 Agent 安装：选择对应的命令即可。**
-
-以下命令默认**全局安装**；如需仅在当前项目安装，删除 `--global` 参数。
-
-**Codex**
-
-```bash
-npx skills add 01NGVI-QINGYI/no-ai-style --global --agent codex
-```
-
-**Claude Code**
-
-```bash
-npx skills add 01NGVI-QINGYI/no-ai-style --global --agent claude-code
-```
-
-**Cursor**
-
-```bash
-npx skills add 01NGVI-QINGYI/no-ai-style --global --agent cursor
-```
-
-**Pi**
-
-```bash
-npx skills add 01NGVI-QINGYI/no-ai-style --global --agent pi
-```
-
-**手动安装：** 将 `skills/no-ai-style/` 复制到目标 Agent 的 skills 目录。
+将 `skills/runse/` 目录复制到目标 Agent 的 skills 目录。包内的 `skills/runse/AGENTS.example.md` 提供了在项目约定中引用该技能的示例。
 
 ## 本地校验脚本
 
-仓库内置两个零第三方依赖的本地脚本（需 Python 3.9+），可在仓库根目录下直接运行：
+包内附带两个零第三方依赖的本地脚本（需 Python 3.9+），可在包根目录下直接运行：
 
 ```bash
-python3 skills/no-ai-style/scripts/audit_prose.py draft.md --lang auto
-python3 skills/no-ai-style/scripts/compare_anchors.py before.md after.md --format json
+python3 skills/runse/scripts/audit_prose.py draft.md --lang auto
+python3 skills/runse/scripts/compare_anchors.py before.md after.md --format json
 ```
 
 - `audit_prose.py`：扫描草稿中的套话模式、未解决的证据标记与结构问题。
@@ -139,6 +100,6 @@ python3 skills/no-ai-style/scripts/compare_anchors.py before.md after.md --forma
 
 ## 许可证
 
-[MIT](LICENSE) · 技能 v1.0 · DSH 插件 v1.3.0 · 作者 [01NGVI-QINGYI](https://github.com/01NGVI-QINGYI)
+[MIT](LICENSE) · 技能 v1.0 · DSH 插件 v1.3.1 · 作者 [01NGVI-QINGYI](https://github.com/01NGVI-QINGYI)
 
-本项目旨在提升文本的可读性与严谨性，而非规避 AI 检测器。完整编辑规则请参阅 [SKILL.md](skills/no-ai-style/SKILL.md)。
+本项目旨在提升文本的可读性与严谨性，而非规避 AI 检测器。完整编辑规则请参阅 [SKILL.md](skills/runse/SKILL.md)。

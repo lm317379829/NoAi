@@ -3,35 +3,35 @@
 const React = require('react');
 const { createPortal } = require('react-dom');
 const h = React.createElement;
-const NS = 'no-ai-style';
-const STYLE_ID = 'dsh-no-ai-style-client-styles';
+const NS = 'runse';
+const STYLE_ID = 'dsh-runse-client-styles';
 
 const CSS = `
-.dsh-nas-root { position: relative; display: inline-flex; }
+.dsh-runse-root { position: relative; display: inline-flex; }
 
 /* ── trigger ───────────────────────────────────────────────────────── */
-.dsh-nas-trigger {
+.dsh-runse-trigger {
   display: inline-flex; align-items: center; justify-content: center; gap: 5px;
   height: 28px; padding: 0 10px 0 8px; border: 0; border-radius: 14px;
   color: var(--dsw-alias-label-secondary, currentColor);
   background: transparent; cursor: pointer; font: inherit; line-height: 1;
   transition: background-color .12s ease, color .12s ease;
 }
-.dsh-nas-trigger[aria-expanded="true"] {
+.dsh-runse-trigger[aria-expanded="true"] {
   color: var(--dsw-alias-label-primary, inherit);
   background: var(--dsw-alias-interactive-bg-hover, rgba(127,127,127,.16));
 }
-.dsh-nas-trigger:hover { background: var(--dsw-alias-interactive-bg-hover, rgba(127,127,127,.16)); }
-.dsh-nas-trigger-icon { font-size: 15px; line-height: 1; }
-.dsh-nas-trigger-label { font-size: 12px; line-height: 1; white-space: nowrap; }
+.dsh-runse-trigger:hover { background: var(--dsw-alias-interactive-bg-hover, rgba(127,127,127,.16)); }
+.dsh-runse-trigger-icon { font-size: 15px; line-height: 1; }
+.dsh-runse-trigger-label { font-size: 12px; line-height: 1; white-space: nowrap; }
 
-.dsh-nas-trigger:focus-visible, .dsh-nas-option:focus-visible,
-.dsh-nas-action:focus-visible {
+.dsh-runse-trigger:focus-visible, .dsh-runse-option:focus-visible,
+.dsh-runse-action:focus-visible {
   outline: 2px solid var(--dsw-alias-state-business-primary, #4c84f4); outline-offset: 2px;
 }
 
 /* ── panel shell ───────────────────────────────────────────────────── */
-.dsh-nas-panel {
+.dsh-runse-panel {
   position: fixed; z-index: 10000; box-sizing: border-box;
   width: min(406px, calc(100vw - 24px)); max-height: min(460px, calc(100vh - 24px));
   display: flex; flex-direction: column;
@@ -41,42 +41,42 @@ const CSS = `
   border-radius: 14px;
   box-shadow: 0 12px 32px rgba(0,0,0,.30), 0 2px 8px rgba(0,0,0,.18);
   overflow: hidden;
-  animation: dsh-nas-in .14s cubic-bezier(.2,.8,.3,1);
+  animation: dsh-runse-in .14s cubic-bezier(.2,.8,.3,1);
 }
-@keyframes dsh-nas-in {
+@keyframes dsh-runse-in {
   from { opacity: 0; transform: translateY(4px) scale(.985); }
   to   { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .dsh-nas-panel { animation: none; }
+  .dsh-runse-panel { animation: none; }
 }
 
 /* ── header ────────────────────────────────────────────────────────── */
-.dsh-nas-head {
+.dsh-runse-head {
   display: flex; align-items: center; gap: 8px;
   flex: none; padding: 12px 14px 8px;
 }
-.dsh-nas-head-icon { font-size: 15px; line-height: 1; }
-.dsh-nas-heading {
+.dsh-runse-head-icon { font-size: 15px; line-height: 1; }
+.dsh-runse-heading {
   margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .01em;
   color: var(--dsw-alias-label-primary, inherit);
 }
-.dsh-nas-head-close {
+.dsh-runse-head-close {
   margin-left: auto; width: 24px; height: 24px; padding: 0;
   display: inline-flex; align-items: center; justify-content: center;
   border: 0; border-radius: 6px; cursor: pointer;
   color: var(--dsw-alias-label-tertiary, #92959d);
   background: transparent; font: inherit; font-size: 15px; line-height: 1;
 }
-.dsh-nas-head-close:hover {
+.dsh-runse-head-close:hover {
   color: var(--dsw-alias-label-primary, inherit);
   background: var(--dsw-alias-interactive-bg-hover, rgba(127,127,127,.16));
 }
 
 /* ── options ───────────────────────────────────────────────────────── */
-.dsh-nas-body { flex: 1 1 auto; min-height: 0; padding: 0 10px 10px; overflow-y: auto; }
-.dsh-nas-options { display: flex; flex-direction: column; gap: 2px; }
-.dsh-nas-option {
+.dsh-runse-body { flex: 1 1 auto; min-height: 0; padding: 0 10px 10px; overflow-y: auto; }
+.dsh-runse-options { display: flex; flex-direction: column; gap: 2px; }
+.dsh-runse-option {
   display: grid; grid-template-columns: 22px 1fr; align-items: start;
   column-gap: 10px; row-gap: 1px;
   width: 100%; padding: 9px 11px;
@@ -85,8 +85,8 @@ const CSS = `
   background: transparent; text-align: left; cursor: pointer; font: inherit;
   transition: background-color .1s ease, border-color .1s ease;
 }
-.dsh-nas-option:hover { background: var(--dsw-alias-interactive-bg-hover, rgba(127,127,127,.13)); }
-.dsh-nas-option[aria-checked="true"] {
+.dsh-runse-option:hover { background: var(--dsw-alias-interactive-bg-hover, rgba(127,127,127,.13)); }
+.dsh-runse-option[aria-checked="true"] {
   border-color: var(--dsw-alias-state-business-primary, #4c84f4);
   box-shadow: inset 0 0 0 1px var(--dsw-alias-state-business-primary, #4c84f4);
   background-image: linear-gradient(
@@ -95,7 +95,7 @@ const CSS = `
 }
 /* The icon doubles as the selection marker: muted when idle, tinted and
    ringed when chosen, so each row reads as one visual unit. */
-.dsh-nas-option-icon {
+.dsh-runse-option-icon {
   display: inline-flex; align-items: center; justify-content: center;
   width: 22px; height: 22px; border-radius: 6px; font-size: 12px;
   line-height: 1; margin-top: 1px;
@@ -103,13 +103,13 @@ const CSS = `
   background: var(--dsw-alias-interactive-bg-hover, rgba(127,127,127,.10));
   transition: color .12s ease, background-color .12s ease;
 }
-.dsh-nas-option[aria-checked="true"] .dsh-nas-option-icon {
+.dsh-runse-option[aria-checked="true"] .dsh-runse-option-icon {
   color: #fff;
   background: var(--dsw-alias-state-business-primary, #4c84f4);
 }
-.dsh-nas-option-title { grid-column: 2; font-size: 13px; font-weight: 500; line-height: 1.35; }
-.dsh-nas-option[aria-checked="true"] .dsh-nas-option-title { font-weight: 600; }
-.dsh-nas-option-desc {
+.dsh-runse-option-title { grid-column: 2; font-size: 13px; font-weight: 500; line-height: 1.35; }
+.dsh-runse-option[aria-checked="true"] .dsh-runse-option-title { font-weight: 600; }
+.dsh-runse-option-desc {
   grid-column: 2; color: var(--dsw-alias-label-tertiary, #92959d);
   font-size: 11.5px; line-height: 1.55;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
@@ -121,37 +121,37 @@ const CSS = `
 }
 
 /* ── feedback + footer ─────────────────────────────────────────────── */
-.dsh-nas-feedback {
+.dsh-runse-feedback {
   margin: 8px 10px 0; padding: 7px 9px; border-radius: 7px;
   color: var(--dsw-alias-state-error-primary, #e88484);
   background: var(--dsw-alias-interactive-bg-hover, rgba(127,127,127,.12));
   border-left: 2px solid var(--dsw-alias-state-error-primary, #e88484);
   font-size: 11.5px; line-height: 1.5;
 }
-.dsh-nas-footer {
+.dsh-runse-footer {
   display: flex; justify-content: flex-end; gap: 8px;
   flex: none; padding: 10px 14px 12px; margin-top: 2px;
   border-top: .5px solid var(--dsw-alias-border-l1, rgba(127,127,127,.22));
   background: var(--dsw-alias-interactive-bg-hover, rgba(127,127,127,.06));
 }
-.dsh-nas-action {
+.dsh-runse-action {
   min-height: 30px; padding: 6px 13px; border: 0; border-radius: 8px;
   color: var(--dsw-alias-label-primary, inherit);
   background: var(--dsw-alias-interactive-bg-hover, rgba(127,127,127,.16));
   cursor: pointer; font: inherit; font-size: 12px; font-weight: 500;
   transition: filter .1s ease, background-color .1s ease;
 }
-.dsh-nas-action:hover:not(:disabled) { filter: brightness(1.12); }
-.dsh-nas-action:disabled { opacity: .4; cursor: default; }
-.dsh-nas-action-primary {
+.dsh-runse-action:hover:not(:disabled) { filter: brightness(1.12); }
+.dsh-runse-action:disabled { opacity: .4; cursor: default; }
+.dsh-runse-action-primary {
   color: #fff; background: var(--dsw-alias-button-info-fill, #3f76e1);
   box-shadow: 0 1px 2px rgba(0,0,0,.18);
 }
 `;
 
 const zh = {
-  'button.label': 'no ai style',
-  'button.title': 'No AI Style 模式',
+  'button.label': '润色',
+  'button.title': '润色模式',
   'panel.title': '选择模式',
   'mode.audit': '检查',
   'mode.audit.description': '只检查并给建议；询问能否提交时补充结论，不改原文。',
@@ -159,9 +159,9 @@ const zh = {
   'mode.revise.description': '改善表达，保留原意、事实和引用。',
   'mode.compose': '起草',
   'mode.compose.description': '根据现有材料起草，不补充材料外的事实。',
-  'prompt.audit': '请用 no-ai-style 检查文本，只指出问题和建议，不要直接修改。',
-  'prompt.revise': '请用 no-ai-style 润色文本，保留原意、事实、数据和引用。',
-  'prompt.compose': '请用 no-ai-style 根据材料起草文本，不要补充材料中没有的事实。',
+  'prompt.audit': '请用润色技能（runse）检查文本，只指出问题和建议，不要直接修改。',
+  'prompt.revise': '请用润色技能（runse）润色文本，保留原意、事实、数据和引用。',
+  'prompt.compose': '请用润色技能（runse）根据材料起草文本，不要补充材料中没有的事实。',
   'button.cancel': '取消',
   'button.insert': '插入到输入框',
   'error.busy': '输入框正在提交，请稍后再试。',
@@ -171,8 +171,8 @@ const zh = {
 };
 
 const en = {
-  'button.label': 'no ai style',
-  'button.title': 'No AI Style modes',
+  'button.label': '润色',
+  'button.title': '润色 modes',
   'panel.title': 'Choose a mode',
   'mode.audit': 'Check',
   'mode.audit.description': 'Review without edits; add a readiness verdict when asked.',
@@ -180,9 +180,9 @@ const en = {
   'mode.revise.description': 'Improve wording while keeping the meaning and facts.',
   'mode.compose': 'Draft',
   'mode.compose.description': 'Draft from the supplied material; add no new facts.',
-  'prompt.audit': 'Use no-ai-style to check the text. List issues and suggestions without editing it.',
-  'prompt.revise': 'Use no-ai-style to polish the text while preserving its meaning, facts, data, and citations.',
-  'prompt.compose': 'Use no-ai-style to draft from the material. Do not add facts that are not provided.',
+  'prompt.audit': 'Use the 润色 skill (runse) to check the text. List issues and suggestions without editing it.',
+  'prompt.revise': 'Use the 润色 skill (runse) to polish the text while preserving its meaning, facts, data, and citations.',
+  'prompt.compose': 'Use the 润色 skill (runse) to draft from the material. Do not add facts that are not provided.',
   'button.cancel': 'Cancel',
   'button.insert': 'Insert into input box',
   'error.busy': 'The composer is busy. Try again when it is idle.',
@@ -192,8 +192,8 @@ const en = {
 };
 
 const ja = {
-  'button.label': 'no ai style',
-  'button.title': 'No AI Style のモード',
+  'button.label': '润色',
+  'button.title': '润色のモード',
   'panel.title': 'モードを選択',
   'mode.audit': '確認',
   'mode.audit.description': '文章は変更せず確認します。提出可否を尋ねられた場合は判定も示します。',
@@ -201,9 +201,9 @@ const ja = {
   'mode.revise.description': '意味や事実を保ちながら表現を整えます。',
   'mode.compose': '草稿',
   'mode.compose.description': '提供された資料に基づき、事実を加えずに起草します。',
-  'prompt.audit': 'テキストを no-ai-style で確認してください。文章は変更せず、問題点と提案を示してください。',
-  'prompt.revise': 'テキストを no-ai-style で推敲してください。意味、事実、数値、引用を保ってください。',
-  'prompt.compose': '資料に基づき、no-ai-style で文章を作成してください。資料にない事実は加えないでください。',
+  'prompt.audit': 'テキストを「润色」スキル（runse）で確認してください。文章は変更せず、問題点と提案を示してください。',
+  'prompt.revise': 'テキストを「润色」スキル（runse）で推敲してください。意味、事実、数値、引用を保ってください。',
+  'prompt.compose': '資料に基づき、「润色」スキル（runse）で文章を作成してください。資料にない事実は加えないでください。',
   'button.cancel': 'キャンセル',
   'button.insert': '入力欄に挿入',
   'error.busy': '入力欄は送信中です。完了してからもう一度お試しください。',
@@ -365,56 +365,56 @@ function ModePicker(props) {
   const options = MODES.map((mode) => h('button', {
     key: mode,
     type: 'button',
-    className: 'dsh-nas-option',
+    className: 'dsh-runse-option',
     role: 'radio',
     'aria-checked': selected === mode,
     'data-mode': mode,
     onClick: () => { setSelected(mode); setFeedback(''); },
   },
-  h('span', { className: 'dsh-nas-option-icon', 'aria-hidden': true }, MODE_ICONS[mode]),
-  h('span', { className: 'dsh-nas-option-title' }, t(`mode.${mode}`)),
-  h('span', { className: 'dsh-nas-option-desc' }, t(`mode.${mode}.description`))));
+  h('span', { className: 'dsh-runse-option-icon', 'aria-hidden': true }, MODE_ICONS[mode]),
+  h('span', { className: 'dsh-runse-option-title' }, t(`mode.${mode}`)),
+  h('span', { className: 'dsh-runse-option-desc' }, t(`mode.${mode}.description`))));
 
   const panel = open && position ? createPortal(h('section', {
     ref: panelRef,
-    className: 'dsh-nas-panel',
+    className: 'dsh-runse-panel',
     role: 'dialog',
     'aria-label': t('panel.title'),
     style: position,
   },
-  h('header', { className: 'dsh-nas-head' },
-    h('span', { className: 'dsh-nas-head-icon', 'aria-hidden': true }, '⭐'),
-    h('h2', { className: 'dsh-nas-heading' }, t('panel.title')),
+  h('header', { className: 'dsh-runse-head' },
+    h('span', { className: 'dsh-runse-head-icon', 'aria-hidden': true }, '⭐'),
+    h('h2', { className: 'dsh-runse-heading' }, t('panel.title')),
     h('button', {
       type: 'button',
-      className: 'dsh-nas-head-close',
+      className: 'dsh-runse-head-close',
       'aria-label': t('button.cancel'),
       title: t('button.cancel'),
       onClick: () => dismiss(true),
     }, '\u00d7'),
   ),
-  h('div', { className: 'dsh-nas-body' },
-    h('div', { className: 'dsh-nas-options', role: 'radiogroup', 'aria-label': t('panel.title') }, options),
-    feedback ? h('p', { className: 'dsh-nas-feedback', role: 'alert' }, feedback) : null,
+  h('div', { className: 'dsh-runse-body' },
+    h('div', { className: 'dsh-runse-options', role: 'radiogroup', 'aria-label': t('panel.title') }, options),
+    feedback ? h('p', { className: 'dsh-runse-feedback', role: 'alert' }, feedback) : null,
   ),
-  h('footer', { className: 'dsh-nas-footer' },
-    h('button', { type: 'button', className: 'dsh-nas-action', onClick: () => dismiss(true) }, t('button.cancel')),
-    h('button', { type: 'button', className: 'dsh-nas-action dsh-nas-action-primary', disabled: !selected, onClick: insert }, t('button.insert')),
+  h('footer', { className: 'dsh-runse-footer' },
+    h('button', { type: 'button', className: 'dsh-runse-action', onClick: () => dismiss(true) }, t('button.cancel')),
+    h('button', { type: 'button', className: 'dsh-runse-action dsh-runse-action-primary', disabled: !selected, onClick: insert }, t('button.insert')),
   )), document.body) : null;
 
   return h(React.Fragment, null,
-    h('span', { className: 'dsh-nas-root' },
+    h('span', { className: 'dsh-runse-root' },
       h('button', {
         ref: triggerRef,
         type: 'button',
-        className: 'dsh-nas-trigger',
+        className: 'dsh-runse-trigger',
         title: t('button.title'),
         'aria-label': t('button.title'),
         'aria-haspopup': 'dialog',
         'aria-expanded': open,
         onClick: () => open ? dismiss(false) : openPicker(),
-      }, h('span', { className: 'dsh-nas-trigger-icon', 'aria-hidden': true }, '⭐'),
-        h('span', { className: 'dsh-nas-trigger-label' }, t('button.label'))),
+      }, h('span', { className: 'dsh-runse-trigger-icon', 'aria-hidden': true }, '⭐'),
+        h('span', { className: 'dsh-runse-trigger-label' }, t('button.label'))),
     ),
     panel,
   );
@@ -434,7 +434,7 @@ function apply(ctx) {
     } catch {
       return () => {};
     }
-  }, 'no-ai-style: composer styles');
+  }, 'runse: composer styles');
 
   ctx.inject(['locale'], (localeCtx) => {
     // One effect per dictionary, each guarded on its own, so a single rejection
@@ -448,7 +448,7 @@ function apply(ctx) {
         } catch {
           return () => {};
         }
-      }, `no-ai-style: ${label} copy`);
+      }, `runse: ${label} copy`);
     };
     registerCopy(NS, { zh, en });
     // DSH language packs can add Japanese. Registering this dictionary lets
@@ -463,7 +463,7 @@ function apply(ctx) {
       try {
         return slots.register({
           name: 'conversation.input.right',
-          id: 'no-ai-style-mode-picker',
+          id: 'runse-mode-picker',
           order: 65,
           locale: NS,
         }, ModePicker);
@@ -474,6 +474,6 @@ function apply(ctx) {
   });
 }
 
-exports.name = 'no-ai-style';
+exports.name = 'runse';
 exports.inject = [];
 exports.apply = apply;

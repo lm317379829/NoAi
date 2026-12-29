@@ -3,7 +3,7 @@ import { apply as applyFilesystemProvider } from "@deepseek-ai/dsh-skill-filesys
 
 const skillsRoot = fileURLToPath(new URL("./skills/", import.meta.url));
 
-export const name = "no-ai-style";
+export const name = "runse";
 export const inject = ["skills", "agents"];
 
 export function apply(ctx) {

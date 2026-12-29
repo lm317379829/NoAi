@@ -1,7 +1,7 @@
 ---
-name: no-ai-style
+name: runse
 description: >-
-  Improve academic and professional prose by removing mechanical AI phrasing,
+  润色（runse）：Improve academic and professional prose by removing mechanical AI phrasing,
   defensive self-justification, and generic filler while protecting claims,
   citations, statistics, methodology, and limitations. Use for manuscripts,
   abstracts, proposals, literature reviews, reports, introductions,
@@ -12,10 +12,9 @@ license: MIT
 metadata:
   version: "1.0"
   author: "01NGVI-QINGYI"
-  repository: "https://github.com/01NGVI-QINGYI/no-ai-style"
 ---
 
-# No AI Style
+# 润色
 
 ## Natural Writing. Faithful Meaning.
 
@@ -42,7 +41,7 @@ Infer the mode from the request; do not ask when intent is clear.
 | Mode | Trigger | Allowed work | Deliver |
 | --- | --- | --- | --- |
 | `audit` | inspect, critique, identify problems; ready to submit, final check, publish | Read and report; do not edit source files | Prioritized findings; when readiness is requested, add a verdict and unresolved risks |
-| `revise` | polish, humanize, tighten, rewrite, no-ai-style | Edit the authorized passage only | Revised text and a brief change summary |
+| `revise` | polish, humanize, tighten, rewrite, 润色, runse | Edit the authorized passage only | Revised text and a brief change summary |
 | `compose` | draft from notes, tables, findings | Write from given material, marking unknowns | Draft with unresolved-evidence notes if needed |
 
 If the user requests only a translation, preserve source meaning,

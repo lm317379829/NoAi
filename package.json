@@ -1,6 +1,6 @@
 {
   "name": "@lm317379829/runse",
-  "version": "1.3.2",
+  "version": "1.3.3",
   "description": "润色 — Academic and professional prose editing for DeepSeek Harness: a skill that removes mechanical AI phrasing, defensive hedging and filler while protecting claims, citations, statistics, methodology and limitations, plus a composer button that inserts one of its three modes into the input box.",
   "type": "module",
   "main": "index.js",
@@ -60,6 +60,9 @@
   "author": "01NGVI-QINGYI",
   "engines": {
     "dsh": "^0.4.0-rc.1"
+  },
+  "scripts": {
+    "test": "node tests/client-smoke.cjs && node tests/bundle-smoke.cjs"
   },
   "peerDependencies": {
     "@deepseek-ai/dsh-skill-filesystem": "^0.4.0-rc.1",

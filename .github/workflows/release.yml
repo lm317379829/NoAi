@@ -48,6 +48,7 @@ jobs:
 
       # No lockfile is checked in, so npm ci is not applicable.
       - run: npm install
+      - run: npm test
       - run: npm pack --dry-run
 
       - name: Version matches tag

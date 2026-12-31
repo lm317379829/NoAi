@@ -1,3 +1,6 @@
+# The host loader imports the row's `name` as a package specifier, so it must
+# equal the scoped package name in package.json. `id` stays a plain identifier
+# used as the row key / settings namespace.
 - insert:
     - id: runse
-      name: 'runse'
+      name: '@lm317379829/runse'

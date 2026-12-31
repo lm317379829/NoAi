@@ -4,10 +4,12 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 
+const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
 const hookState = [];
 let hookIndex = 0;
 let component;
 let plugin;
+let loaderId;
 
 const React = {
   Fragment: Symbol('Fragment'),
@@ -58,6 +60,7 @@ const browser = {
 };
 browser.window.__ModuleLoader__ = {
   load(entry) {
+    loaderId = entry.id;
     plugin = entry.factory((id) => {
       if (id === 'react') return React;
       if (id === 'react-dom') return { createPortal: (node) => node };
@@ -66,6 +69,10 @@ browser.window.__ModuleLoader__ = {
   },
 };
 vm.runInNewContext(fs.readFileSync('lib/client.js', 'utf8'), browser, { filename: 'lib/client.js' });
+// DSH resolves the browser module by the package name; a short id leaves the
+// factory unclaimed and the composer button never mounts.
+assert.equal(pkg.name, '@lm317379829/runse');
+assert.equal(loaderId, pkg.name, 'client module id must equal the package name');
 
 const registeredLocales = [];
 const slotRegistrations = [];

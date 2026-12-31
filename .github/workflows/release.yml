@@ -1,7 +1,7 @@
 name: Release
 
 # npm Trusted Publishing (OIDC) setup required:
-# Package runse → Settings → Trusted publishing → GitHub Actions
+# Package @lm317379829/runse → Settings → Trusted publishing → GitHub Actions
 # owner/user: lm317379829, repository: NoAi, workflow filename: release.yml
 # Enable npm publish permission. No NPM_TOKEN is used.
 # Release: update package.json version, then push annotated tag vX.Y.Z.
@@ -64,11 +64,11 @@ jobs:
         run: |
           set -uo pipefail
           version="$(node -p "require('./package.json').version")"
-          if npm view "runse@$version" version >/dev/null 2>npm-view.err; then
+          if npm view "@lm317379829/runse@$version" version >/dev/null 2>npm-view.err; then
             echo "skip=true" >> "$GITHUB_OUTPUT"
-            echo "runse@$version already exists; skipping publish"
+            echo "@lm317379829/runse@$version already exists; skipping publish"
           elif grep -q 'E404' npm-view.err; then
-            echo "runse@$version is not on npm yet"
+            echo "@lm317379829/runse@$version is not on npm yet"
           else
             cat npm-view.err >&2
             echo "::error::npm registry lookup failed; refusing to publish" >&2

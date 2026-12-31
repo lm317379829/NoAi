@@ -33,10 +33,14 @@ jobs:
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0
+      # Do not pass registry-url here: setup-node would write an _authToken
+      # entry (and export NODE_AUTH_TOKEN), which makes npm skip Trusted
+      # Publishing's OIDC exchange and fail with E404. The default registry is
+      # already registry.npmjs.org.
       - uses: actions/setup-node@v5
         with:
           node-version: '24'
-          registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false
 
       # npm Trusted Publishing requires npm >= 11.5.1.
       - name: npm >= 11.5.1
@@ -72,6 +76,20 @@ jobs:
           else
             cat npm-view.err >&2
             echo "::error::npm registry lookup failed; refusing to publish" >&2
+            exit 1
+          fi
+
+      - name: OIDC preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "${ACTIONS_ID_TOKEN_REQUEST_URL:-}" ]; then
+            echo "::error::OIDC is unavailable; check permissions: id-token: write" >&2
+            exit 1
+          fi
+          npmrc="${NPM_CONFIG_USERCONFIG:-$HOME/.npmrc}"
+          if [ -f "$npmrc" ] && grep -q '_authToken' "$npmrc"; then
+            echo "::error::$npmrc contains an auth token; npm would skip Trusted Publishing (OIDC)" >&2
             exit 1
           fi
 
